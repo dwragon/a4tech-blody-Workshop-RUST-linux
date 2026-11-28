@@ -1,0 +1,9 @@
+# A4Tech Bloody P91 (09da:3110): vendor HID channel
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="09da", ATTRS{idProduct}=="3110", MODE="0660", TAG+="uaccess"
+# Input nodes of the same mouse, for `p91mouse fix-input --native`
+SUBSYSTEM=="input", ATTRS{idVendor}=="09da", ATTRS{idProduct}=="3110", TAG+="uaccess"
+# The virtual pointer the merger creates through /dev/uinput
+KERNEL=="uinput", TAG+="uaccess"
+# That pointer has no USB parent (it lives under /devices/virtual/input), so it
+# is matched by the name `fix-input --native` passes to `UI_DEV_SETUP`.
+SUBSYSTEM=="input", ATTRS{name}=="Bloody P91 (p91mouse)", TAG+="uaccess"

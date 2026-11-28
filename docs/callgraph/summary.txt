@@ -1,0 +1,7 @@
+program=BloodyWorkShop8.exe
+image_base=00400000
+functions=41742
+external_functions=0
+thunks=1262
+call_edges=154581
+elapsed_sec=7

@@ -1,0 +1,13 @@
+[package]
+name = "p91-device"
+description = "Typed state model and transactions for the Bloody P91"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+p91-protocol.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

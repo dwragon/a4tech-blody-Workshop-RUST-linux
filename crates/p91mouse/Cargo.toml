@@ -1,0 +1,27 @@
+[package]
+name = "p91mouse"
+description = "CLI configurator for the A4Tech Bloody P91 gaming mouse"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "p91mouse"
+path = "src/main.rs"
+
+[dependencies]
+p91-protocol.workspace = true
+p91-device.workspace = true
+p91-app.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# Raw evdev/uinput ioctls for the built-in `fix-input --native` merge.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "p91-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "UI-agnostic application core shared by the p91mouse TUI and GUI"
+
+[dependencies]
+p91-protocol.workspace = true
+p91-device.workspace = true
+p91-app.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true

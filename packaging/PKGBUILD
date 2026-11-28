@@ -1,0 +1,40 @@
+# Maintainer: p91mouse contributors
+pkgname=p91mouse
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Lightweight CLI configurator for the A4Tech Bloody P91 gaming mouse"
+arch=('x86_64' 'aarch64')
+url="https://example.invalid/p91mouse"
+license=('MIT' 'Apache')
+depends=('gcc-libs')
+optdepends=(
+    'libglvnd: GUI (OpenGL)'
+    'wayland: GUI on Wayland'
+    'libxkbcommon: GUI keyboard input'
+)
+makedepends=('cargo' 'rust')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo build --release --locked --offline
+}
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo test --release --locked --offline
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm755 "target/release/p91mouse" "$pkgdir/usr/bin/p91mouse"
+    install -Dm755 "target/release/p91mouse-tui" "$pkgdir/usr/bin/p91mouse-tui"
+    install -Dm755 "target/release/p91mouse-gui" "$pkgdir/usr/bin/p91mouse-gui"
+    install -Dm644 "assets/60-p91mouse.rules" \
+        "$pkgdir/usr/lib/udev/rules.d/60-p91mouse.rules"
+    install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 "docs/protocol.md" "$pkgdir/usr/share/doc/$pkgname/protocol.md"
+    install -Dm644 "docs/architecture.md" "$pkgdir/usr/share/doc/$pkgname/architecture.md"
+    install -Dm644 "docs/formats.md" "$pkgdir/usr/share/doc/$pkgname/formats.md"
+}

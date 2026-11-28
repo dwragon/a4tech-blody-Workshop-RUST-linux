@@ -1,0 +1,22 @@
+[package]
+name = "p91-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Desktop window for the A4Tech Bloody P91"
+
+[[bin]]
+name = "p91mouse-gui"
+path = "src/main.rs"
+
+[dependencies]
+p91-app.workspace = true
+p91-ui.workspace = true
+clap.workspace = true
+eframe = { version = "0.31", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "x11",
+    "wayland",
+] }
